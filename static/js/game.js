@@ -177,7 +177,7 @@ function displayBricks() {
   }
 }
 //check key press
-function keyPressed(e) {
+function keyReleased(e) {
   // console.log("key");
   console.log(e);
   keyCode = e.keyCode;
