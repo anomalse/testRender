@@ -64,4 +64,4 @@ def getDataFromP5():
 
     return({"inFile":"false"}) 
 
-app.run(debug = True)
+app.run()
