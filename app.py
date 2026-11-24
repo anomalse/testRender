@@ -27,7 +27,7 @@ def getDataFromP5():
     # Check if the file exists (can be a file or directory)
     filePath="filesForP5/p5Data.json"
     if os.path.exists(filePath):
-        jsonFile = open(filePath, "r+")
+        jsonFile = open(filePath, "r")
         theList = json.load(jsonFile)
         nameExists = False
         oldData = ""
@@ -38,7 +38,7 @@ def getDataFromP5():
                 el["score"] = request.args["score"]
                 break # This exits the loop entirely
         #clear 
-        jsonFile.truncate(0)
+        # jsonFile.truncate(0)
         jsonFile.close()
         jsonFile_write = open(filePath, "w")
         if nameExists ==True: 
