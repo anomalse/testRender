@@ -64,6 +64,8 @@ function draw() {
   if(gameState === "saveData"){
      displayInfo(`Saving ${nameToSave}'s score of ${score}...`, width / 2, height / 2 + 20);
      sendData({ id:nameToSave, score: score });
+  
+
  }
   /*** gameState - save the name */
   if (gameState === "saveName") {
@@ -177,7 +179,7 @@ function displayBricks() {
   }
 }
 //check key press
-function keyReleased(e) {
+function keyPressed(e) {
   // console.log("key");
   console.log(e);
   keyCode = e.keyCode;
@@ -206,6 +208,7 @@ async function sendData(params) {
   console.log(queryParams);
   //build the url -end point
   const url = `/getDataFromP5?${queryParams}`;
+  gameState = 'waiting';
   try {
     let res = await fetch(url);
     let resJSON = await res.json();
@@ -219,5 +222,6 @@ async function sendData(params) {
    
   } catch (err) {
     console.log(err);
+
   }
 }
