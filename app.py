@@ -251,7 +251,7 @@ def passToFlask():
 #   #return the file name
 #     return({"imagePath":filePath})
 
-app.run(debug = True)
+# app.run(debug = True)
 
 # try:
 #     #get details of the client
