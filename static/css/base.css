@@ -62,12 +62,43 @@ form.plant-collect{ padding-top: 10px;background-color:rgb(246, 227, 245);paddin
 .plant-collect #submitPlant{width:auto;margin-top:10px;}
 .plant-collect h3{padding:5px;text-align: center; font-size:24px;color:rgb(191, 147, 189);}
 
-/**** p5Container ***/
-#p5Container{
- padding: 0;
-  margin: 0;
-  padding-bottom:50px;
-  display: grid; /* Set up the grid and justify/align to center */
-  justify-content: center;
-  align-content: center;
+/* css for displaying the output*/
+#back{display:flex;flex-wrap: wrap;width:100%;padding-left:5%;}
+.outer{background-color:#0099ff;width:25%;margin:2%;height:max-content;}
+.content{background-color:#006bb3;width:100%;}
+.content p{color:white;padding:2%;background:#004d80;font-family:arial; font-size:12px; width:96%}
+img{margin:2%;width:30%;}
+/** search form **/
+.searchFormContainer{
+     background: rgb(178, 21, 21);
+     min-width:500px;
+    width:40%;
+    padding:0;
 }
+#searchForm{
+    background: rgba(255,255,255,.6);
+    width: calc(100% - 14px);
+    font-family: Arial, Helvetica, sans-serif;
+     color: rgb(178, 21, 21);
+    font-size:14px;
+    padding:7px;}
+#a_search{
+    min-width:200px;
+    width:40%;
+    margin-right:5px;
+}
+#buttonSearch{
+    margin-left:0;
+    min-width:100px;
+    max-width:20%;
+    display:inline;
+   
+}
+h1{
+    text-align: center; 
+    font-family:arial; 
+    color:rgba(255,255,255,.6);
+    font-size:18px;
+    padding:5px;
+ }
+ 
