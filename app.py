@@ -209,24 +209,24 @@ def insertDynamic():
 @app.route("/postPlantFormFetch",methods = ['POST'])
 def postPlantFormFetch():
      #key is the same as in the form :)
-    #uploadedfile = request.files['the_file']
+    uploadedfile = request.files['the_file']
     #save file to uploads folder
-    #filePath = os.path.join(app.config['UPLOAD_FOLDER'], uploadedfile.filename)
-    # app.logger.info(filePath)
-    # uploadedfile.save(filePath)
-    # app.logger.info(uploadedfile.filename)
+    filePath = os.path.join(app.config['UPLOAD_FOLDER'], uploadedfile.filename)
+    app.logger.info(filePath)
+    uploadedfile.save(filePath)
+    app.logger.info(uploadedfile.filename)
     dataToMongo = {
     'owner_name': request.form['o_name'],
     'plant_name' : request.form['p_name'],
     'birthDate': datetime.strptime(request.form['a_date'], format_string),
     'geoLoc': request.form['plant-home'],
     'descript': request.form['a_descript'],
-    #'imagePath': f"uploads/{uploadedfile.filename}"
+    'imagePath': f"uploads/{uploadedfile.filename}"
     }
     try:
         res = mongo.db.plantRepo.insert_one(dataToMongo)
         #return the file name
-        return({"imagePath":'uploads/Lemon.jpg'})
+        return({"imagePath":dataToMongo.imagePath})
     
     except Exception as e:
    
