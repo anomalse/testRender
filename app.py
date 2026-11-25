@@ -1,5 +1,7 @@
 from dotenv import load_dotenv
 import os
+import boto3
+from botocore.client import Config
 from flask import Flask,render_template,request,redirect, url_for,session
 # use flask_pymongo instead of  normal pymongo (simplifies integration)
 from flask_pymongo import PyMongo
@@ -11,7 +13,20 @@ db_pass = os.getenv('MONGODB_PASSWORD')
 print(db_user)
 uri = os.getenv("MONGODB_URI")
 
+print(os.getenv('R2_ACCOUNT_ID'))
 
+# for r2 cloud hosting 
+# Initialize R2 S3-compatible client
+s3 = boto3.client(
+    service_name="s3",
+    endpoint_url=f"https://{os.getenv('R2_ACCOUNT_ID')}.r2.cloudflarestorage.com",
+    aws_access_key_id=os.getenv("R2_ACCESS_KEY_ID"),
+    aws_secret_access_key=os.getenv("R2_SECRET_ACCESS_KEY"),
+    region_name="auto",  # R2 requires 'auto'
+    config=Config(signature_version="s3v4")
+)
+
+BUCKET_NAME = os.getenv("R2_BUCKET_NAME")
 
 db_name = os.getenv('DATABASE_NAME')
 uri = uri+f"/{db_name}?retryWrites=true&w=majority"
@@ -19,9 +34,9 @@ app = Flask(__name__)
 # set a config var
 app.config["MONGO_URI"] = uri
 app.secret_key = 'BAD_SECRET_KEY'
-UPLOAD_FOLDER = 'static/uploads' 
-app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
-app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024 # 16 MB limit
+# UPLOAD_FOLDER = 'static/uploads' 
+# app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+# app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024 # 16 MB limit
 
 
 mongo = PyMongo(app)
@@ -215,6 +230,15 @@ def postPlantFormFetch():
     #app.logger.info(filePath)
     # uploadedfile.save(filePath)
     # app.logger.info(uploadedfile.filename)
+
+    # Upload stream directly to R2
+    s3.upload_fileobj(
+        uploadedfile,
+        BUCKET_NAME,
+        uploadedfile.filename,
+        ExtraArgs={"ContentType": uploadedfile.content_type},
+    )
+
     dataToMongo = {
     'owner_name': request.form['o_name'],
     'plant_name' : request.form['p_name'],
