@@ -244,13 +244,13 @@ def postPlantFormFetch():
     'plant_name' : request.form['p_name'],
     'birthDate': datetime.strptime(request.form['a_date'], format_string),
     'geoLoc': request.form['plant-home'],
-    'descript': request.form['a_descript']
-    # 'imagePath': f"uploads/{uploadedfile.filename}"
+    'descript': request.form['a_descript'],
+    'imagePath': uploadedfile.filename
     }
     try:
         res = mongo.db.plantRepo.insert_one(dataToMongo)
         #return the file name
-        return({"imagePath":"images/nine.png"})
+        return({"testInsert":"success"})
     
     except Exception as e:
    
@@ -263,15 +263,33 @@ def viewAndSearchMongo():
 @app.route('/passToFlask')
 def passToFlask():
     print(request.args)
+    signed_urls =[]
     searchField = request.args['a_search']
     try:
-        results = mongo.db.plantRepo.find({"owner_name": searchField})
+        results = mongo.db.plantRepo.find({"owner_name":"priscilla"})
           #return the file name
         #return ({"test-response": "success"})
-        return ({"test-response": results})
+        json_array = list(results)
+        print(json_array)
+        for el in json_array:
+            #print(el)
+            # Fetch the object
+            #response = s3.get_object(Bucket=BUCKET_NAME, Key=results[0]['imagePath'])
+            #print(response["Body"].read())
+            #Generate a temporary URL valid for 1 hour (3600 seconds)
+            presigned_url = s3.generate_presigned_url(
+            "get_object",
+            Params={"Bucket": BUCKET_NAME, "Key": el['imagePath']},
+            ExpiresIn=3600,
+            )
+            signed_urls.append(presigned_url)
+        #print( presigned_url )
+
+       
+        return ({"test-response":json_array,"presigned":signed_urls})
     except Exception as e:
         print(e)
-    #return ({"test-response": "success"})
+        return ({"test-response": e})
 
 #   #return the file name
 #     return({"imagePath":filePath})

@@ -15,12 +15,12 @@ window.onload = function (){
           })
           .then(function (jsonData) {
           console.log(jsonData);
-          displayResponse(jsonData["test-response"])
+          displayResponse(jsonData["test-response"],jsonData['presigned'])
         });
 
         })
 
-    function displayResponse(theResult) {
+    function displayResponse(theResult, signedUrls) {
     document.querySelector("#result").innerHTML = "";
     let back = document.createElement("div");
     back.id = "back";
@@ -55,7 +55,7 @@ window.onload = function (){
         }
       }
       let img = document.createElement("img");
-      img.setAttribute("src", "../static/"+theResult[i]["imagePath"]);
+      img.setAttribute("src", signedUrls[i]);
       container.appendChild(img);
     } //outer for
   }
