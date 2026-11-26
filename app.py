@@ -4,7 +4,12 @@ import os
 app = Flask(__name__)
 #needed for sockets
 app.config['SECRET_KEY'] = 'your_secret_key'
-socketio = SocketIO(app)
+
+# Allow CORS for Render's proxy and external clients for RENDER
+socketio = SocketIO(app, cors_allowed_origins="*")
+
+
+# socketio = SocketIO(app)
 
 @app.route('/')
 def index():
