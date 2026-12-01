@@ -46,7 +46,7 @@ try:
     print (mongo.cx)
     print (mongo.db)
     print("You successfully connected to MongoDB!")
-    # res = mongo.db.concrete.insert_one({"test":"hello"})
+    # res = mongo.db.phillipsTest.insert_one({"test":"123"})
 except Exception as e:
     print(e)
 
@@ -93,8 +93,9 @@ def pastUploads():
     signed_urls =[]
     # retrieve db data
     try:
-        results = mongo.db.concrete.find() #return the file names
+        results = mongo.db.phillipsTest.find() #return the file names
         json_array = list(results)
+        print(json_array)
         for el in json_array:
             presigned_url = s3.generate_presigned_url(
                 "get_object",
@@ -160,7 +161,7 @@ def location():
 
     return jsonify(read())
 
-# app.run(debug = True)
+app.run(debug = True)
 
 
 if __name__ == "__main__":

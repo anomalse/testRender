@@ -8,8 +8,10 @@ from skimage.exposure import match_histograms
 import pyrtools as pt
 
 def load_image(image_path, count):
+    print(image_path)
     img = skimagio.imread(image_path)
     if (count < 1):
+        print("here")
         return rgb2gray(img)
     else:
         img_rgb = rgba2rgb(img)
@@ -45,12 +47,13 @@ def synthesis(input_texture, iterations=5, max_levels=3, orientations=6):
 
 def execute(count, io, mongo, s3, BUCKET_NAME, json):
     if (count < 1):
+        print(BUCKET_NAME)
         try: 
             sample_image = load_image(
                         # the path to the starting image in the cloud
                         s3.generate_presigned_url(
                             "get_object",
-                            Params={"Bucket": BUCKET_NAME, "Key": 'original.png'},
+                            Params={"Bucket": BUCKET_NAME, "Key": 'one.png'},
                             ExpiresIn=3600,
                         ), 
                         count
@@ -81,12 +84,14 @@ def execute(count, io, mongo, s3, BUCKET_NAME, json):
     synthesized = synthesis(sample_image, Niterations)
     try:
         buf = io.BytesIO()
+        print("in synthesis")
         plt.imsave(buf, synthesized, cmap='gray', format="png")
         buf.seek(0)
     except Exception as e:
         print(e)
 
-    # save file to "concrete" bucket on R2
+#SABINE MODIFIED
+    # # save file to "concrete" bucket on R2
     s3.upload_fileobj(
         buf,
         BUCKET_NAME,
@@ -94,11 +99,11 @@ def execute(count, io, mongo, s3, BUCKET_NAME, json):
         ExtraArgs={"ContentType": "png"})
     
     dataToMongo = {'imagePath':f"synthesized_{count}.png"}
-    # save path to "concrete" collection in MongoDB CART353 database
+    # # save path to "concrete" collection in MongoDB CART353 database
     try:
         # insert name
         # print(mongo.db)
-        res = mongo.db.concrete.insert_one(dataToMongo)
+        res = mongo.db.phillipsTest.insert_one(dataToMongo)
         # session['ids'] = result.inserted_ids
         # return redirect(url_for('testIds'))
         print("Inserted")
