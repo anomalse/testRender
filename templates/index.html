@@ -1,6 +1,22 @@
 <!-- will be a child of base-->
 {% extends "base.html" %}
 
+{% block scriptblock %}
+<script src="{{url_for('static',filename='js/script.js')}}"></script>
+{% endblock %}
+
 {% block content %}
-<p> IN MAIN CONTENT FOR DB</p>
+<div id="results">
+    <div id="result-container">
+        <!-- empty -->
+         <center>
+         <p>{{output}}</p>
+         </center>
+         <p>{{info}}</p>
+         
+    </div>
+</div>
+
+
+
 {% endblock %}

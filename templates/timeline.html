@@ -1,0 +1,18 @@
+<!-- will be a child of base-->
+{% extends "base.html" %}
+
+{% block scriptblock %}
+<script src="{{url_for('static',filename='js/timeline.js')}}"></script>
+{% endblock %}
+
+{% block content %}
+<div id="results">
+    <div id="result-container">
+        <!-- empty -->
+         
+    </div>
+</div>
+
+
+
+{% endblock %}
