@@ -72,7 +72,7 @@ def read():
     return info
 
 
-@app.route('/')
+@app.route('/index')
 def index():
     if "first_visit" not in session:  # first visit from this browser, only saved once
         session["first_visit"] = datetime.now().isoformat(timespec="seconds")

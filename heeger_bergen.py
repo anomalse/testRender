@@ -53,7 +53,7 @@ def execute(count, io, mongo, s3, BUCKET_NAME, json):
                         # the path to the starting image in the cloud
                         s3.generate_presigned_url(
                             "get_object",
-                            Params={"Bucket": BUCKET_NAME, "Key": 'one.png'},
+                            Params={"Bucket": BUCKET_NAME, "Key": 'Lemon.jpg'},
                             ExpiresIn=3600,
                         ), 
                         count
