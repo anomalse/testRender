@@ -161,7 +161,7 @@ def location():
 
     return jsonify(read())
 
-app.run(debug = True)
+#app.run(debug = True)
 
 
 if __name__ == "__main__":
